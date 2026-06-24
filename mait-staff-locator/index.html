@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MAIT Staff Locator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="nav-brand">
+      <div class="nav-logo">M</div>
+      <div>
+        <div class="nav-title">MAIT Staff Locator</div>
+        <div class="nav-sub">Maharaja Agrasen Institute of Technology</div>
+      </div>
+    </div>
+    <div class="nav-meta">
+      <span class="online-dot"></span>
+      <span class="nav-count" id="totalCount">Loading...</span>
+    </div>
+  </nav>
+
+  <!-- HERO SEARCH -->
+  <section class="hero">
+    <h1 class="hero-title">Find Any Faculty or Staff</h1>
+    <p class="hero-sub">Search by name, department, or room number</p>
+    <div class="search-bar">
+      <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      <input type="text" id="searchInput" placeholder="e.g. Dr. Sharma, CSE, Room 301..." autocomplete="off" />
+      <button class="clear-btn" id="clearBtn" onclick="clearSearch()" aria-label="Clear search">✕</button>
+    </div>
+  </section>
+
+  <!-- FILTERS + TABS -->
+  <div class="toolbar">
+    <div class="filters">
+      <select id="deptFilter" onchange="applyFilters()">
+        <option value="">All Departments</option>
+        <option value="CSE">CSE</option>
+        <option value="IT">IT</option>
+        <option value="ECE">ECE</option>
+        <option value="ME">Mechanical</option>
+        <option value="CE">Civil</option>
+        <option value="EEE">EEE</option>
+        <option value="Admin">Administration</option>
+        <option value="Library">Library</option>
+      </select>
+      <select id="roleFilter" onchange="applyFilters()">
+        <option value="">All Roles</option>
+        <option value="HOD">HOD</option>
+        <option value="Professor">Professor</option>
+        <option value="Asst. Professor">Asst. Professor</option>
+        <option value="Lab Staff">Lab Staff</option>
+        <option value="Admin Staff">Admin Staff</option>
+      </select>
+      <select id="blockFilter" onchange="applyFilters()">
+        <option value="">All Blocks</option>
+        <option value="A">Block A</option>
+        <option value="B">Block B</option>
+        <option value="C">Block C</option>
+        <option value="Admin">Admin Block</option>
+        <option value="Library">Library</option>
+      </select>
+    </div>
+    <div class="view-tabs">
+      <button class="vtab active" id="tab-grid" onclick="setView('grid')" title="Grid view">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+      </button>
+      <button class="vtab" id="tab-list" onclick="setView('list')" title="List view">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+      </button>
+      <button class="vtab" id="tab-map" onclick="setView('map')" title="Map view">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><line x1="9" y1="3" x2="9" y2="18"/><line x1="15" y1="6" x2="15" y2="21"/></svg>
+      </button>
+    </div>
+    <span class="result-count" id="resultCount"></span>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <main class="main-content" id="mainContent"></main>
+
+  <!-- MODAL -->
+  <div class="modal-overlay" id="modalOverlay" onclick="closeModal()">
+    <div class="modal-box" onclick="event.stopPropagation()" id="modalBox">
+      <button class="modal-close" onclick="closeModal()">✕</button>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    Built by <a href="https://github.com/rachit-jain123" target="_blank">Rachit Jain</a> &nbsp;·&nbsp; MAIT, GGSIPU &nbsp;·&nbsp;
+    <a href="mailto:jrachit683@gmail.com">jrachit683@gmail.com</a>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
